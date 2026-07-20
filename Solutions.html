@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrowMind AI - Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #0a0a0b;
+    --bg-secondary: #111114;
+    --bg-tertiary: #18181c;
+    --surface: #1e1e24;
+    --border: #2a2a33;
+    --border-glow: #3d3a55;
+    --accent: #7c6af7;
+    --accent-soft: #5c4fd6;
+    --accent-glow: rgba(124,106,247,0.18);
+    --accent-glow2: rgba(124,106,247,0.08);
+    --text-primary: #f0eff6;
+    --text-secondary: #8b8a9b;
+    --text-tertiary: #4a4958;
+    --crow-gold: #c9a84c;
+    --crow-gold-glow: rgba(201,168,76,0.2);
+    --danger: #e05c5c;
+    --green: #4ade80;
+    --math-blue: rgba(100,160,255,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── CANVAS BACKGROUND ─── */
+  #bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+  }
+
+  /* ─── PAGE OVERLAY ─── */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(105deg, rgba(10,10,11,0.85) 0%, rgba(10,10,11,0.70) 50%, rgba(10,10,11,0.50) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  .page {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    padding: 40px 8%;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 60px;
+    animation: fadeInDown 0.8s ease both;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--text-primary);
+  }
+
+  .logo-icon {
+    width: 44px; height: 44px;
+  }
+
+  .logo-text {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .logo-text span { color: var(--crow-gold); }
+
+  .nav-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+
+  .nav-back:hover { color: var(--accent); }
+
+  .nav-back svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 80px;
+    animation: fadeInUp 0.8s ease both 0.2s;
+  }
+
+  .hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--crow-gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 18px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* ─── SOLUTIONS GRID ─── */
+  .solutions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .solution-card {
+    background: rgba(17,17,20,0.85);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    backdrop-filter: blur(20px);
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  .solution-card:nth-child(1) { animation-delay: 0.3s; }
+  .solution-card:nth-child(2) { animation-delay: 0.4s; }
+  .solution-card:nth-child(3) { animation-delay: 0.5s; }
+  .solution-card:nth-child(4) { animation-delay: 0.6s; }
+  .solution-card:nth-child(5) { animation-delay: 0.7s; }
+  .solution-card:nth-child(6) { animation-delay: 0.8s; }
+
+  .solution-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(124,106,247,0.15);
+  }
+
+  .solution-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-soft) 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+  }
+
+  .solution-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+  }
+
+  .solution-card p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .solution-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .solution-features li {
+    font-size: 13px;
+    color: var(--text-tertiary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .solution-features li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  /* ─── ABOUT CROWMIND ─── */
+  .about-crowmind {
+    max-width: 900px;
+    margin: 0 auto 60px;
+    padding: 40px;
+    background: rgba(17,17,20,0.85);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    animation: fadeInUp 0.8s ease both 0.4s;
+  }
+
+  .about-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .about-text {
+    font-size: 16px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+
+  .about-text.highlight {
+    font-size: 18px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 10px;
+  }
+
+  .about-text.conclusion {
+    font-style: italic;
+    color: var(--crow-gold);
+    margin-top: 10px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .about-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 20px;
+  }
+
+  .about-list li {
+    font-size: 15px;
+    color: var(--text-secondary);
+    position: relative;
+    padding-left: 24px;
+  }
+
+  .about-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: bold;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    margin-top: 80px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    animation: fadeInUp 0.6s ease both 1s;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .page { padding: 30px 5%; }
+    .hero h1 { font-size: 32px; }
+    .solutions-grid { grid-template-columns: 1fr; }
+    .about-crowmind { padding: 24px; margin-bottom: 40px; }
+    .about-text { font-size: 14px; }
+    .about-list li { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Animated Canvas Background -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- Overlay gradient -->
+<div class="overlay"></div>
+
+<!-- Main content -->
+<div class="page">
+  
+  <!-- Header -->
+  <header class="header">
+    <a href="landing.html" class="logo">
+      <svg class="logo-icon" viewBox="0 0 44 44" fill="none">
+        <path d="M22 4 L36 12 L36 32 L22 40 L8 32 L8 12 Z" fill="none" stroke="#7c6af7" stroke-width="1.2"/>
+        <path d="M15 14 C18 10 26 10 29 14 C32 18 31 24 28 27 L22 32 L16 27 C13 24 12 18 15 14Z" fill="#7c6af7" opacity="0.15"/>
+        <path d="M12 20 C14 16 20 15 22 17 C24 15 30 16 32 20 C33 23 31 27 28 28 C26 32 24 34 22 34 C20 34 18 32 16 28 C13 27 11 23 12 20Z" fill="#7c6af7" opacity="0.9"/>
+        <path d="M22 17 L22 28" stroke="#c9a84c" stroke-width="1" opacity="0.6"/>
+        <circle cx="19" cy="21" r="2" fill="#c9a84c"/>
+        <circle cx="25" cy="21" r="2" fill="#c9a84c"/>
+      </svg>
+      <div class="logo-text">Crow<span>Mind</span> AI</div>
+    </a>
+    
+    <a href="landing.html" class="nav-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Back to Home
+    </a>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Our Solutions</h1>
+    <p>Discover how CrowMind AI transforms education with intelligent, personalized learning experiences powered by cutting-edge artificial intelligence.</p>
+  </section>
+
+  <!-- About CrowMind -->
+  <section class="about-crowmind">
+    <div class="about-content">
+      <p class="about-text">CrowMind is a cutting-edge, one-way domain-specific AI model meticulously trained for exceptional accuracy and optimized response algorithms.</p>
+      <p class="about-text">It delivers a truly immersive experience through advanced animation, natural live speech-to-speech interaction (it listens attentively and explains clearly), and rich visual intelligence. CrowMind can generate interactive maps, schematic diagrams, and detailed 3D models across virtually any field of knowledge.</p>
+      <p class="about-text highlight">Designed to be both comfortable and highly effective for focused study, CrowMind excels at:</p>
+      <ul class="about-list">
+        <li>Uploading and deeply understanding files, images, and complex texts</li>
+        <li>Performing thorough analysis and insight extraction</li>
+        <li>Generating comprehensive exercises, quizzes, and complete step-by-step solutions</li>
+      </ul>
+      <p class="about-text conclusion">Whether you're learning, researching, or solving problems, CrowMind transforms every session into an engaging, visual, and deeply personalized educational journey.</p>
+    </div>
+  </section>
+
+  <!-- Solutions Grid -->
+  <div class="solutions-grid">
+    
+    <div class="solution-card">
+      <div class="solution-icon">🎯</div>
+      <h3>Personalized Learning</h3>
+      <p>AI-powered adaptive learning paths that adjust to each student's pace, style, and strengths for maximum engagement and retention.</p>
+      <ul class="solution-features">
+        <li>Adaptive curriculum</li>
+        <li>Real-time progress tracking</li>
+        <li>Custom study plans</li>
+      </ul>
+    </div>
+
+    <div class="solution-card">
+      <div class="solution-icon">🧠</div>
+      <h3>Virtual AI Teacher</h3>
+      <p>Professor Crow, your 24/7 AI tutor, explains complex concepts with clarity using voice, visuals, and interactive examples.</p>
+      <ul class="solution-features">
+        <li>Natural language interaction</li>
+        <li>Visual explanations</li>
+        <li>Unlimited questions</li>
+      </ul>
+    </div>
+
+    <div class="solution-card">
+      <div class="solution-icon">📊</div>
+      <h3>Analytics Dashboard</h3>
+      <p>Comprehensive insights into learning patterns, performance metrics, and areas for improvement with actionable recommendations.</p>
+      <ul class="solution-features">
+        <li>Performance analytics</li>
+        <li>Learning gap identification</li>
+        <li>Predictive insights</li>
+      </ul>
+    </div>
+
+    <div class="solution-card">
+      <div class="solution-icon">🔢</div>
+      <h3>Math Mastery</h3>
+      <p>Step-by-step problem solving from algebra to calculus with detailed explanations and practice problems tailored to your level.</p>
+      <ul class="solution-features">
+        <li>Algebra & Calculus</li>
+        <li>Statistics & Probability</li>
+        <li>Interactive graphing</li>
+      </ul>
+    </div>
+
+    <div class="solution-card">
+      <div class="solution-icon">🎮</div>
+      <h3>Gamified Learning</h3>
+      <p>Make learning fun with achievements, badges, streaks, and competitive leaderboards that motivate students to excel.</p>
+      <ul class="solution-features">
+        <li>Achievement system</li>
+        <li>Daily challenges</li>
+        <li>Leaderboards</li>
+      </ul>
+    </div>
+
+    <div class="solution-card">
+      <div class="solution-icon">🌐</div>
+      <h3>Multi-Subject Support</h3>
+      <p>Comprehensive coverage across mathematics, sciences, languages, and more with specialized AI tutors for each subject.</p>
+      <ul class="solution-features">
+        <li>STEM subjects</li>
+        <li>Language learning</li>
+        <li>Test preparation</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    © 2025 CrowMind AI · Think Deeper. Think Darker.
+  </footer>
+
+</div>
+
+<script>
+// ─── CANVAS BACKGROUND (Stars + Grid) ───
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, stars = [], gridTime = 0;
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+function initStars() {
+  stars = [];
+  for (let i = 0; i < 180; i++) {
+    stars.push({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 1.2 + 0.2,
+      alpha: Math.random() * 0.6 + 0.1,
+      speed: Math.random() * 0.3 + 0.05,
+      twinkle: Math.random() * Math.PI * 2
+    });
+  }
+}
+
+function drawGrid(t) {
+  ctx.save();
+  const vanishX = W * 0.72, vanishY = H * 0.45;
+  const cols = 16, depth = 28;
+  ctx.strokeStyle = 'rgba(124,106,247,0.06)';
+  ctx.lineWidth = 0.5;
+
+  for (let i = 0; i <= depth; i++) {
+    const progress = (i / depth + t * 0.04) % 1;
+    const y = vanishY + (H - vanishY) * Math.pow(progress, 1.5);
+    const spread = (y - vanishY) / (H - vanishY);
+    const x1 = vanishX - spread * W * 0.7;
+    const x2 = vanishX + spread * W * 0.7;
+    const alpha = spread * 0.1;
+    ctx.strokeStyle = `rgba(124,106,247,${alpha})`;
+    ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke();
+  }
+
+  for (let j = -cols / 2; j <= cols / 2; j++) {
+    const x1 = vanishX + j * W * 0.045;
+    const x2 = vanishX + j * W * 0.35;
+    const alpha = (1 - Math.abs(j) / (cols / 2)) * 0.07;
+    ctx.strokeStyle = `rgba(124,106,247,${alpha})`;
+    ctx.beginPath(); ctx.moveTo(vanishX, vanishY); ctx.lineTo(x2, H); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawStars(t) {
+  stars.forEach(s => {
+    s.twinkle += 0.02;
+    const a = s.alpha * (0.6 + 0.4 * Math.sin(s.twinkle));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(200,190,255,${a})`;
+    ctx.fill();
+  });
+}
+
+function animate(t) {
+  ctx.clearRect(0, 0, W, H);
+  const grad = ctx.createRadialGradient(W * 0.5, H * 0.5, 0, W * 0.5, H * 0.5, Math.max(W, H) * 0.7);
+  grad.addColorStop(0, 'rgba(18,14,32,1)');
+  grad.addColorStop(1, 'rgba(8,8,12,1)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  drawStars(t);
+  drawGrid(t * 0.001);
+  requestAnimationFrame(animate);
+}
+
+// ─── INIT ───
+window.addEventListener('resize', () => { resize(); initStars(); });
+resize(); initStars(); animate(0);
+</script>
+
+</body>
+</html>

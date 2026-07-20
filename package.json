@@ -1,0 +1,9 @@
+{
+  "name": "crow-ai",
+  "version": "1.0.0",
+  "description": "CrowMind AI - Static file server",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}

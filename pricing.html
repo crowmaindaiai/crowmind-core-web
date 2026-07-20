@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing | CrowMind AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --background: hsl(260, 87%, 3%);
+            --background-elevated: hsl(260, 40%, 8%);
+            --foreground: hsl(40, 6%, 95%);
+            --foreground-muted: hsl(40, 6%, 70%);
+            --accent-purple: #a855f7;
+            --accent-purple-soft: rgba(168, 85, 247, 0.15);
+            --accent-indigo: #6366f1;
+            --accent-amber: #c9a84c;
+            --border-subtle: rgba(255, 255, 255, 0.1);
+            --border-hover: rgba(255, 255, 255, 0.2);
+            --success: #22c55e;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+
+        .font-general {
+            font-family: 'General Sans', 'Inter', sans-serif;
+        }
+
+        /* Navbar */
+        .navbar {
+            width: 100%;
+            padding: 20px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            height: 32px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'General Sans', sans-serif;
+            font-weight: 600;
+            font-size: 24px;
+            color: var(--foreground);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent-amber);
+        }
+
+        .logo svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .nav-center {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-item {
+            color: rgba(243, 242, 240, 0.9);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-item:hover {
+            color: var(--foreground);
+        }
+
+        .nav-item.active {
+            color: var(--accent-purple);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+        }
+
+        .btn-primary {
+            background: var(--accent-purple);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #9333ea;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--foreground);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--border-hover);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--foreground);
+            border: 1px solid transparent;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'General Sans', sans-serif;
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--foreground-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Toggle Switch */
+        .billing-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin: 40px 0;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 52px;
+            height: 28px;
+            background: var(--background-elevated);
+            border-radius: 14px;
+            cursor: pointer;
+            border: 1px solid var(--border-subtle);
+            transition: all 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background: var(--accent-purple);
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(24px);
+        }
+
+        .toggle-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--foreground-muted);
+            transition: color 0.2s ease;
+        }
+
+        .toggle-label.active {
+            color: var(--foreground);
+        }
+
+        .save-badge {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--success);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-left: 8px;
+        }
+
+        /* Pricing Cards */
+        .pricing-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 80px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 1024px) {
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-center {
+                display: none;
+            }
+        }
+
+        .pricing-card {
+            background: var(--background-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+        }
+
+        .pricing-card.popular {
+            border-color: var(--accent-purple);
+            background: linear-gradient(180deg, var(--background-elevated) 0%, rgba(168, 85, 247, 0.05) 100%);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-purple);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 20px;
+        }
+
+        .plan-name {
+            font-family: 'General Sans', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .plan-description {
+            font-size: 14px;
+            color: var(--foreground-muted);
+            margin-bottom: 24px;
+            min-height: 40px;
+        }
+
+        .plan-price {
+            margin-bottom: 24px;
+        }
+
+        .price {
+            font-family: 'General Sans', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+        }
+
+        .price-period {
+            font-size: 14px;
+            color: var(--foreground-muted);
+        }
+
+        .price-note {
+            font-size: 12px;
+            color: var(--foreground-muted);
+            margin-top: 4px;
+        }
+
+        .plan-features {
+            flex: 1;
+            margin-bottom: 24px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .feature-icon {
+            width: 20px;
+            height: 20px;
+            color: var(--success);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .feature-text {
+            color: var(--foreground-muted);
+            line-height: 1.5;
+        }
+
+        .feature-text strong {
+            color: var(--foreground);
+            font-weight: 500;
+        }
+
+        .plan-cta {
+            width: 100%;
+        }
+
+        /* Enterprise Card */
+        .enterprise-card {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, var(--background-elevated) 0%, rgba(168, 85, 247, 0.08) 100%);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 48px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .enterprise-card {
+                grid-template-columns: 1fr;
+                padding: 32px;
+            }
+        }
+
+        .enterprise-content h2 {
+            font-family: 'General Sans', sans-serif;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .enterprise-content p {
+            color: var(--foreground-muted);
+            margin-bottom: 24px;
+        }
+
+        .enterprise-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 640px) {
+            .enterprise-features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .enterprise-cta {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .enterprise-cta .btn {
+            padding: 14px 32px;
+            font-size: 16px;
+        }
+
+        /* Comparison Table */
+        .comparison-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .comparison-section h2 {
+            font-family: 'General Sans', sans-serif;
+            font-size: 32px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .comparison-table th {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--foreground-muted);
+        }
+
+        .comparison-table td {
+            font-size: 14px;
+        }
+
+        .comparison-table .plan-header {
+            text-align: center;
+            font-family: 'General Sans', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--foreground);
+        }
+
+        .comparison-table .check {
+            color: var(--success);
+            text-align: center;
+        }
+
+        .comparison-table .dash {
+            color: var(--foreground-muted);
+            text-align: center;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0a0a0b;
+            border-top: 1px solid #2a2a33;
+            padding: 60px 8% 40px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        @media (max-width: 640px) {
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            color: var(--foreground-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--foreground);
+        }
+
+        .footer-copyright {
+            color: var(--foreground-muted);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="landing.html" class="logo">
+                <svg viewBox="0 0 44 44" fill="none">
+                    <path d="M22 4 L36 12 L36 32 L22 40 L8 32 L8 12 Z" fill="none" stroke="#7c6af7" stroke-width="1.2"></path>
+                    <path d="M15 14 C18 10 26 10 29 14 C32 18 31 24 28 27 L22 32 L16 27 C13 24 12 18 15 14Z" fill="#7c6af7" opacity="0.15"></path>
+                    <path d="M12 20 C14 16 20 15 22 17 C24 15 30 16 32 20 C33 23 31 27 28 28 C26 32 24 34 22 34 C20 34 18 32 16 28 C13 27 11 23 12 20Z" fill="#7c6af7" opacity="0.9"></path>
+                    <path d="M22 17 L22 28" stroke="#c9a84c" stroke-width="1" opacity="0.6"></path>
+                    <circle cx="19" cy="21" r="2" fill="#c9a84c"></circle>
+                    <circle cx="25" cy="21" r="2" fill="#c9a84c"></circle>
+                </svg>
+                Crow<span>Mind</span>
+            </a>
+        </div>
+
+        <div class="nav-center">
+            <a href="landing.html" class="nav-item">Home</a>
+            <a href="Solutions.html" class="nav-item">Solutions</a>
+            <a href="pricing.html" class="nav-item active">Plans</a>
+            <a href="#" class="nav-item" onclick="event.preventDefault()">Learning</a>
+        </div>
+
+        <div class="nav-right">
+            <a href="sgin-in.html" class="btn btn-secondary">Sign In</a>
+            <a href="sgin-in.html" class="btn btn-primary">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 class="font-general">Choose your plan</h1>
+        <p>Unlock the full power of CrowMind AI. From individual creators to enterprise teams, we have a plan that fits your needs.</p>
+
+        <!-- Billing Toggle -->
+        <div class="billing-toggle">
+            <span class="toggle-label active" id="monthlyLabel">Monthly</span>
+            <div class="toggle-switch" id="billingToggle">
+                <div class="toggle-slider"></div>
+            </div>
+            <span class="toggle-label" id="annualLabel">Annual <span class="save-badge">Save 20%</span></span>
+        </div>
+    </section>
+
+    <!-- Pricing Cards -->
+    <div class="pricing-container">
+        <div class="pricing-grid">
+            <!-- Free Plan -->
+            <div class="pricing-card">
+                <div class="plan-name">Free</div>
+                <div class="plan-description">For individuals exploring AI assistance</div>
+                <div class="plan-price">
+                    <div class="price">$0</div>
+                    <div class="price-period">forever free</div>
+                </div>
+                <div class="plan-features">
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text"><strong>100 messages</strong> per day</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text">Web, iOS & Android access</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text">Code generation & analysis</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text">Basic image analysis</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text">Standard response speed</span>
+                    </div>
+                </div>
+                <a href="sgin-in.html" class="btn btn-secondary plan-cta">Get Started Free</a>
+            </div>
+
+            <!-- Pro Plan -->
+            <div class="pricing-card popular">
+                <div class="popular-badge">Most Popular</div>
+                <div class="plan-name">Pro</div>
+                <div class="plan-description">For professionals who need more power</div>
+                <div class="plan-price">
+                    <div class="price" id="proPrice">$15</div>
+                    <div class="price-period">per month</div>
+                    <div class="price-note" id="proNote">$180 billed annually</div>
+                </div>
+                <div class="plan-features">
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text"><strong>Unlimited</strong> messages</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text"><strong>CrowMind Code</strong> included</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text">Advanced image generation</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text">Priority response speed</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text">Export to PDF & Word</span>
+                    </div>
+                </div>
+                <a href="sgin-in.html" class="btn btn-primary plan-cta">Start Pro Trial</a>
+            </div>
+
+            <!-- Max Plan -->
+            <div class="pricing-card">
+                <div class="plan-name">Max</div>
+                <div class="plan-description">For power users and heavy workloads</div>
+                <div class="plan-price">
+                    <div class="price" id="maxPrice">$49</div>
+                    <div class="price-period">per month</div>
+                    <div class="price-note" id="maxNote">$588 billed annually</div>
+                </div>
+                <div class="plan-features">
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text"><strong>Everything in Pro</strong></span>
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text"><strong>5x higher</strong> rate limits</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text">Video generation (beta)</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text">Early access to new features</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text">Priority support</span>
+                    </div>
+                </div>
+                <a href="sgin-in.html" class="btn btn-secondary plan-cta">Get Max</a>
+            </div>
+
+            <!-- Ultra Plan -->
+            <div class="pricing-card">
+                <div class="plan-name">Ultra</div>
+                <div class="plan-description">Ultimate power with no limits</div>
+                <div class="plan-price">
+                    <div class="price" id="ultraPrice">$99</div>
+                    <div class="price-period">per month</div>
+                    <div class="price-note" id="ultraNote">$1,188 billed annually</div>
+                </div>
+                <div class="plan-features">
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text"><strong>Everything in Max</strong></span>
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text"><strong>20x higher</strong> rate limits</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text">Unlimited video generation</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text">Custom AI model training</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text">Dedicated account manager</span>
+                    </div>
+                </div>
+                <a href="sgin-in.html" class="btn btn-secondary plan-cta">Get Ultra</a>
+            </div>
+        </div>
+
+        <!-- Enterprise Card -->
+        <div class="enterprise-card">
+            <div class="enterprise-content">
+                <h2 class="font-general">Enterprise</h2>
+                <p>Advanced security, admin controls, and dedicated support for organizations of any size.</p>
+                <div class="enterprise-features">
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text">SSO & domain capture</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text">Audit logs & analytics</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text">Custom data retention</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text">HIPAA compliance ready</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text">Custom contracts</span>
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span class="feature-text">24/7 dedicated support</span>
+                    </div>
+                </div>
+            </div>
+            <div class="enterprise-cta">
+                <a href="#" class="btn btn-primary" onclick="event.preventDefault(); alert('Contact sales coming soon!')">Contact Sales</a>
+                <a href="#" class="btn btn-ghost" onclick="event.preventDefault(); alert('Learn more coming soon!')">Learn more about Enterprise</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Section -->
+    <section class="comparison-section">
+        <h2 class="font-general">Compare plans</h2>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Features</th>
+                    <th class="plan-header">Free</th>
+                    <th class="plan-header">Pro</th>
+                    <th class="plan-header">Max</th>
+                    <th class="plan-header">Ultra</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Daily messages</td>
+                    <td class="check">100</td>
+                    <td class="check">Unlimited</td>
+                    <td class="check">Unlimited</td>
+                    <td class="check">Unlimited</td>
+                </tr>
+                <tr>
+                    <td>Context window</td>
+                    <td class="check">4K tokens</td>
+                    <td class="check">32K tokens</td>
+                    <td class="check">100K tokens</td>
+                    <td class="check">200K tokens</td>
+                </tr>
+                <tr>
+                    <td>Code generation</td>
+                    <td class="check">Basic</td>
+                    <td class="check">Advanced</td>
+                    <td class="check">Advanced</td>
+                    <td class="check">Premium</td>
+                </tr>
+                <tr>
+                    <td>Image generation</td>
+                    <td class="dash">—</td>
+                    <td class="check">50/month</td>
+                    <td class="check">200/month</td>
+                    <td class="check">Unlimited</td>
+                </tr>
+                <tr>
+                    <td>Video generation</td>
+                    <td class="dash">—</td>
+                    <td class="dash">—</td>
+                    <td class="check">10/month</td>
+                    <td class="check">Unlimited</td>
+                </tr>
+                <tr>
+                    <td>Export options</td>
+                    <td class="dash">—</td>
+                    <td class="check">PDF, Word</td>
+                    <td class="check">All formats</td>
+                    <td class="check">All formats</td>
+                </tr>
+                <tr>
+                    <td>Priority speed</td>
+                    <td class="dash">—</td>
+                    <td class="check">✓</td>
+                    <td class="check">✓</td>
+                    <td class="check">✓</td>
+                </tr>
+                <tr>
+                    <td>API access</td>
+                    <td class="dash">—</td>
+                    <td class="dash">—</td>
+                    <td class="check">✓</td>
+                    <td class="check">✓</td>
+                </tr>
+                <tr>
+                    <td>Custom models</td>
+                    <td class="dash">—</td>
+                    <td class="dash">—</td>
+                    <td class="dash">—</td>
+                    <td class="check">✓</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="landing.html">Home</a>
+                <a href="Solutions.html">Solutions</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="#" onclick="event.preventDefault()">Privacy</a>
+                <a href="#" onclick="event.preventDefault()">Terms</a>
+            </div>
+            <div class="footer-copyright">
+                © 2025 CrowMind AI. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Billing Toggle
+        const billingToggle = document.getElementById('billingToggle');
+        const monthlyLabel = document.getElementById('monthlyLabel');
+        const annualLabel = document.getElementById('annualLabel');
+        const proPrice = document.getElementById('proPrice');
+        const maxPrice = document.getElementById('maxPrice');
+        const ultraPrice = document.getElementById('ultraPrice');
+        const proNote = document.getElementById('proNote');
+        const maxNote = document.getElementById('maxNote');
+        const ultraNote = document.getElementById('ultraNote');
+
+        let isAnnual = false;
+
+        billingToggle.addEventListener('click', () => {
+            isAnnual = !isAnnual;
+            billingToggle.classList.toggle('active');
+            monthlyLabel.classList.toggle('active');
+            annualLabel.classList.toggle('active');
+
+            if (isAnnual) {
+                proPrice.textContent = '$12';
+                maxPrice.textContent = '$39';
+                ultraPrice.textContent = '$79';
+                proNote.textContent = 'per month, billed annually ($144)';
+                maxNote.textContent = 'per month, billed annually ($468)';
+                ultraNote.textContent = 'per month, billed annually ($948)';
+            } else {
+                proPrice.textContent = '$15';
+                maxPrice.textContent = '$49';
+                ultraPrice.textContent = '$99';
+                proNote.textContent = '$180 billed annually';
+                maxNote.textContent = '$588 billed annually';
+                ultraNote.textContent = '$1,188 billed annually';
+            }
+        });
+    </script>
+</body>
+</html>
